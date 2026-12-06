@@ -2,7 +2,7 @@
 import { WebSocketServer } from 'ws';
 import http from 'node:http';
 
-const PORT = process.env.PORT || 80;
+const PORT = process.env.PORT || 8080;
 
 const httpServer = http.createServer((req, res) => {
   if (req.url === '/health') {
