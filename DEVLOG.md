@@ -26,3 +26,29 @@
 - Write `docs/03-architecture.md`
 - Include Mermaid diagrams (system overview, sequence, component responsibilities)
 - Document architectural decisions table
+
+
+### Day 3 — Architecture ✅
+- Wrote `docs/03-architecture.md`
+  - System overview (mermaid flowchart): 3 surfaces, 9 connections
+  - Print job sequence (mermaid sequenceDiagram): 20-step happy path
+  - Job state machine (mermaid stateDiagram): 6 states + 3 terminal
+  - Database ER diagram (mermaid erDiagram): 4 tables
+  - Component responsibility tables (does / does NOT do)
+  - 14 architectural decisions with alternatives and trade-offs
+  - Failure modes and recovery table (9 scenarios)
+  - Deployment architecture diagram
+  - Free-tier composition table
+  - Open architectural questions (documented, not blocking)
+- Created `docs/diagrams/.gitkeep`
+- Updated `README.md` with architecture-at-a-glance
+- Updated `CHANGELOG.md` with Unreleased section
+
+### Key insight recorded
+The most important property: **the shop PC makes one outbound WebSocket connection**. No inbound ports, no public IP, no firewall config. This is what makes the system deployable in any shop with internet.
+
+### What's Next (Day 4)
+- Write `docs/04-database-schema.md`
+- Include full SQL for all 4 tables with constraints and indexes
+- RLS policies for multi-tenancy
+- Common query patterns for owner dashboard

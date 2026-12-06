@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Initial project structure (monorepo: apps/portal, apps/backend, apps/agent)
+- Documentation skeleton (8 files)
+- `docs/01-problem-statement.md` — pain points, cost, success criteria
+- `docs/02-requirements.md` — 62 functional + 25 non-functional requirements with MoSCoW
+- `docs/03-architecture.md` — system overview, sequence diagram, state machine, ER diagram, 14 architectural decisions
+- `docs/diagrams/` folder placeholder
+- `.gitignore`, `.env.example`, `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`
+- Git, pnpm, Node.js configuration for Windows
+
+### Changed
+- Project renamed from `printflow-zero` to `qprint-zero`
+
+### Not yet
+- Source code (starting Week 2)
+
+### Added
 - Initial project structure
 - Documentation skeleton
 - Git and pnpm configuration
