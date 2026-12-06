@@ -52,3 +52,24 @@ The most important property: **the shop PC makes one outbound WebSocket connecti
 - Include full SQL for all 4 tables with constraints and indexes
 - RLS policies for multi-tenancy
 - Common query patterns for owner dashboard
+
+
+### Day 4 — Database schema ✅
+- Wrote `docs/04-database-schema.md`
+  - 4 tables: `shops`, `pricing_rules`, `agents`, `jobs`
+  - Full SQL with CHECK constraints, foreign keys, indexes, and `ON DELETE` rules
+  - Row-Level Security policies for all 4 tables
+  - `owned_shop_ids()` helper function for RLS
+  - Prisma schema mirroring the SQL
+  - Redis key schema for ephemeral state (8 key patterns)
+  - 6 dashboard queries for owner portal
+  - Migration strategy (Prisma Migrate, never edit committed migrations)
+  - Seed data for local development
+  - Backup and retention policy
+- Key insight: `jobs` table is append-only. Owner has SELECT-only RLS. Backend inserts via service role. Even a compromised owner session cannot falsify revenue.
+- Key insight: No column exists for document content. The schema itself enforces zero-retention.
+
+### What's Next (Day 5)
+- Set up free accounts: Suga, Cloudflare R2, Redis Cloud
+- Deploy the WebSocket proof-of-concept (the critical architecture test)
+- This is the most important day of Week 1

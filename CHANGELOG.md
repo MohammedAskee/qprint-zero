@@ -16,16 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/diagrams/` folder placeholder
 - `.gitignore`, `.env.example`, `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`
 - Git, pnpm, Node.js configuration for Windows
+- `docs/04-database-schema.md` — 4 tables, RLS policies, Prisma schema, 10 dashboard queries, Redis key schema, migration strategy, retention policy
 
 ### Changed
 - Project renamed from `printflow-zero` to `qprint-zero`
 
-### Not yet
-- Source code (starting Week 2)
-
-### Added
-- Initial project structure
-- Documentation skeleton
-- Git and pnpm configuration
-
-[Unreleased]: https://github.com/YOUR-USERNAME/qprint-zero/compare/HEAD
