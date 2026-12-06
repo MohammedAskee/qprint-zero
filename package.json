@@ -1,0 +1,12 @@
+{
+  "name": "qprint-zero",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:ws": "node scripts/test-client.mjs"
+  },
+  "devDependencies": {
+    "ws": "^8.18.0"
+  }
+}
