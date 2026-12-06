@@ -4,7 +4,7 @@
 
 ### Day 1 — Project setup
 - Installed Node.js, Git, pnpm
-- Created GitHub repo `printflow-zero`
+- Created GitHub repo `qprint-zero`
 - Cloned locally, created monorepo folder structure
 - Added `.gitignore`, `.env.example`, `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`
 - Ready for Day 2: writing problem statement and requirements

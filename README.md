@@ -1,4 +1,4 @@
-# PrintFlow Zero
+# QPrint Zero
 
 A zero-retention print automation system for local print shops. Customer scans a QR code, uploads from their phone, and the document prints without any employee interaction. The owner sees revenue on a web dashboard.
 

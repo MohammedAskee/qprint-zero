@@ -12,4 +12,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation skeleton
 - Git and pnpm configuration
 
-[Unreleased]: https://github.com/YOUR-USERNAME/printflow-zero/compare/HEAD
+[Unreleased]: https://github.com/YOUR-USERNAME/qprint-zero/compare/HEAD
