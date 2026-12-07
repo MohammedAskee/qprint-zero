@@ -91,3 +91,15 @@ The most important property: **the shop PC makes one outbound WebSocket connecti
 - **Deployed a new Suga instance in the US Central (Iowa) region** for better latency/stability.
 - Fixed browser CORS issues by adding `Access-Control-Allow-Origin: *` to the Node.js HTTP server.
 - Verified end-to-end HTTP connection: Frontend successfully fetches `/health` from the cloud backend.
+
+### Day 7 — Advanced Document Scanner ✅
+- Built a custom client-side document scanner (CamScanner equivalent) with ZERO heavy dependencies.
+- Implemented dynamic aspect-ratio container sizing so the bounding box perfectly maps to the image pixels.
+- Added 4 draggable corner handles with `setPointerCapture` for mobile touch support.
+- Added a 3x Zoom Loupe that dynamically follows the user's finger without leaving the container bounds.
+- Implemented 3 print modes in `scanner.ts`:
+  1. Original (Color)
+  2. Clean (White Background Stretch)
+  3. B&W (Bradley's Adaptive Thresholding for shadow removal)
+- Fixed React "Cannot access refs during render" warnings.
+- UI handles constraints allow dragging slightly outside the image bounds (20px margin) so edge corners are easily selectable.

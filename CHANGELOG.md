@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Successfully deployed backend to Suga and verified WebSocket connectivity.
 - Frontend Next.js scaffold (`apps/portal`) with Tailwind CSS v4 and mobile-first upload UI.
 - CORS configuration on the backend to allow localhost and cross-origin requests.
+- Client-side document scanner with dynamic aspect ratio wrapper.
+- Zoom loupe for precise corner dragging on mobile.
+- 3 image processing modes (Original, Clean, B&W) with adaptive shadow removal.
 
 ### Changed
 - Project renamed from `printflow-zero` to `qprint-zero`
