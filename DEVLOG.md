@@ -103,3 +103,13 @@ The most important property: **the shop PC makes one outbound WebSocket connecti
   3. B&W (Bradley's Adaptive Thresholding for shadow removal)
 - Fixed React "Cannot access refs during render" warnings.
 - UI handles constraints allow dragging slightly outside the image bounds (20px margin) so edge corners are easily selectable.
+
+### Day 8 — Real Upload Pipeline ✅
+- Set up Supabase Storage (private bucket `documents`, 10MB limit, strict MIME types).
+- Updated backend to receive multipart form data using `busboy`.
+- Implemented secure Supabase Secret API Key authentication on the backend.
+- Added `POST /api/upload` endpoint which uploads the file to Supabase and returns a 15-minute signed URL.
+- Wired the frontend `handleUpload` to send the cropped image to the Suga backend.
+- **Major Bug Fix:** Replaced the 4-triangle Canvas warp logic (which caused "sliced pie" black gaps) with a bulletproof bounding-box crop and single-pass `drawImage`.
+- Verified end-to-end success: Phone image -> OpenCV Crop -> Suga Backend -> Private Supabase Bucket.
+- **Security Win:** No secrets are exposed in the frontend. The private bucket ensures files cannot be accessed without the signed URL.
