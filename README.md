@@ -10,9 +10,9 @@ A zero-retention print automation system for local print shops. Customer scans a
 - [Requirements](docs/02-requirements.md) ✅
 - [Architecture](docs/03-architecture.md) ✅
 - [Database Schema](docs/04-database-schema.md) ✅
-- [API Spec](docs/05-api-spec.md) *(coming Week 2)*
-- [Deployment Guide](docs/06-deployment-guide.md) *(coming Week 6)*
-- [Testing Strategy](docs/07-testing-strategy.md) *(coming Week 5)*
+- [API Spec](docs/05-api-spec.md) ✅ (Draft)
+- [Deployment Guide](docs/06-deployment-guide.md) ✅ (Week 1: Suga Proof)
+- [Testing Strategy](docs/07-testing-strategy.md) ✅ (Week 1: Architecture Test)
 - [Security Model](docs/08-security-model.md) *(coming Week 5)*
 
 ## Architecture At A Glance

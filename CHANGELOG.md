@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.gitignore`, `.env.example`, `LICENSE`, `README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`
 - Git, pnpm, Node.js configuration for Windows
 - `docs/04-database-schema.md` — 4 tables, RLS policies, Prisma schema, 10 dashboard queries, Redis key schema, migration strategy, retention policy
+- `docs/05-api-spec.md` — initial endpoint draft
+- `docs/07-testing-strategy.md` — Week 1 architecture proof testing methodology
+- Successfully deployed backend to Suga and verified WebSocket connectivity.
 
 ### Changed
 - Project renamed from `printflow-zero` to `qprint-zero`
