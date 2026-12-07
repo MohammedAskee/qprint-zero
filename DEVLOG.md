@@ -73,3 +73,12 @@ The most important property: **the shop PC makes one outbound WebSocket connecti
 - Set up free accounts: Suga, Cloudflare R2, Redis Cloud
 - Deploy the WebSocket proof-of-concept (the critical architecture test)
 - This is the most important day of Week 1
+
+### Day 5 — Architecture proof ✅
+- Created free accounts: Suga (backend), Cloudflare R2 (deferred), Redis Cloud (connection string acquired).
+- Built minimal WebSocket server in `apps/backend/src/server.js`.
+- Deployed to Suga successfully. 
+- Fixed a 503 error by updating Suga's `SUGA_PUBLIC_TARGET_PORT` from 80 to 8080.
+- Verified `/health` endpoint returns `{"status":"ok"}`.
+- Verified WebSocket connection from local Windows machine to Suga using `test-client.mjs`.
+- **ARCHITECTURE PROVEN.** The outbound WebSocket pattern works perfectly.
