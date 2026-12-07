@@ -8,19 +8,33 @@ export default function Home() {
   const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+    if (!apiUrl) {
+      console.warn("NEXT_PUBLIC_API_URL is not set");
+      return;
+    }
+
+    const controller = new AbortController();
+
     const checkBackend = async () => {
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/health`, {
-          mode: 'cors',
+        const res = await fetch(`${apiUrl}/health`, {
+          signal: controller.signal,
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         console.log("Backend Status:", data.status);
       } catch (err) {
-        console.error("Backend unreachable", err);
+        if ((err as Error).name !== "AbortError") {
+          console.error("Backend unreachable:", err);
+        }
       }
     };
+
     checkBackend();
+    return () => controller.abort();
   }, []);
+
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
