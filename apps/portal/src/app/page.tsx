@@ -64,7 +64,7 @@ export default function Home() {
     } finally { setIsProcessing(false); }
   };
 
-  const handleUpload = async () => {
+    const handleUpload = async () => {
     if (!file) return;
     setIsUploading(true);
 
@@ -78,18 +78,25 @@ export default function Home() {
         body: formData,
       });
 
-      if (!res.ok) throw new Error('Upload failed');
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || 'Upload failed');
+      }
 
       const data = await res.json();
-
-      // Store the Job ID for the next step (Formatting & Payment)
+      
+      // Store the Job ID and secure URL for the next steps (Formatting & Printing)
       sessionStorage.setItem('currentJobId', data.jobId);
-
-      alert(`Success! File uploaded.\nJob ID: ${data.jobId}\nNext step: Format selection!`);
-
-    } catch (err) {
+      sessionStorage.setItem('currentFileUrl', data.fileUrl);
+      
+      console.log("Upload success:", data);
+      alert(`Success! File securely uploaded.\nJob ID: ${data.jobId}\nNext step: Format selection!`);
+      
+    } catch (err: unknown) {
       console.error(err);
-      alert("Failed to upload document. Please try again.");
+      // Safely extract the error message
+      const errorMessage = err instanceof Error ? err.message : "An unknown error occurred";
+      alert(`Upload Error: ${errorMessage}`);
     } finally {
       setIsUploading(false);
     }
