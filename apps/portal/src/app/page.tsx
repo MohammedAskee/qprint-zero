@@ -8,7 +8,7 @@ import { detectCorners, extractDocument, Corners, DEFAULT_CORNERS, PrintMode } f
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  
+
   const [showScanner, setShowScanner] = useState(false);
   const [corners, setCorners] = useState<Corners>(DEFAULT_CORNERS);
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
@@ -67,10 +67,32 @@ export default function Home() {
   const handleUpload = async () => {
     if (!file) return;
     setIsUploading(true);
-    setTimeout(() => {
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+      const res = await fetch(`${apiUrl}/api/upload`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!res.ok) throw new Error('Upload failed');
+
+      const data = await res.json();
+
+      // Store the Job ID for the next step (Formatting & Payment)
+      sessionStorage.setItem('currentJobId', data.jobId);
+
+      alert(`Success! File uploaded.\nJob ID: ${data.jobId}\nNext step: Format selection!`);
+
+    } catch (err) {
+      console.error(err);
+      alert("Failed to upload document. Please try again.");
+    } finally {
       setIsUploading(false);
-      alert(`File ready: ${file.name} (${(file.size / 1024).toFixed(0)} KB)\nNext: Backend integration!`);
-    }, 1500);
+    }
   };
 
   return (
