@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-07  
 **Result:** ✅ PASSED  
-**Live Backend URL:** `https://mmmz1vy2zxl3-production-88nwgs0r.australia-southeast1.suga.run`
+**Live Backend URL:** `https://hc2k5f0ykazx-production-9t934ect.us-central1.suga.run`
 
 ### Deployment Notes (Suga)
 - The backend was successfully deployed to Suga.

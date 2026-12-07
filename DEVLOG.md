@@ -82,3 +82,12 @@ The most important property: **the shop PC makes one outbound WebSocket connecti
 - Verified `/health` endpoint returns `{"status":"ok"}`.
 - Verified WebSocket connection from local Windows machine to Suga using `test-client.mjs`.
 - **ARCHITECTURE PROVEN.** The outbound WebSocket pattern works perfectly.
+
+### Day 6 — Frontend Scaffold & Upload UI ✅
+- Scaffolded Next.js app in `apps/portal` using TypeScript, Tailwind, and App Router.
+- Built the mobile-first customer upload UI (drag-and-drop/file picker, file preview, action buttons).
+- Resolved Tailwind CSS v4 import warnings (`@import "tailwindcss"`).
+- Connected frontend to the live Suga backend via `.env.local`.
+- **Deployed a new Suga instance in the US Central (Iowa) region** for better latency/stability.
+- Fixed browser CORS issues by adding `Access-Control-Allow-Origin: *` to the Node.js HTTP server.
+- Verified end-to-end HTTP connection: Frontend successfully fetches `/health` from the cloud backend.

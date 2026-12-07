@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `docs/05-api-spec.md` — initial endpoint draft
 - `docs/07-testing-strategy.md` — Week 1 architecture proof testing methodology
 - Successfully deployed backend to Suga and verified WebSocket connectivity.
+- Frontend Next.js scaffold (`apps/portal`) with Tailwind CSS v4 and mobile-first upload UI.
+- CORS configuration on the backend to allow localhost and cross-origin requests.
 
 ### Changed
 - Project renamed from `printflow-zero` to `qprint-zero`
