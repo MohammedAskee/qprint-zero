@@ -37,24 +37,18 @@ export default function ScannerOverlay({ imageUrl, corners, onCornersChange }: P
     setDraggingIndex(index);
   };
 
-  const handlePointerMove = (e: React.PointerEvent) => {
+    const handlePointerMove = (e: React.PointerEvent) => {
     if (draggingIndex === null || !containerRef.current || imageBounds.width === 0) return;
     
     const rect = containerRef.current.getBoundingClientRect();
     const localX = e.clientX - rect.left;
     const localY = e.clientY - rect.top;
 
-    // Allow dragging 20px OUTSIDE the image bounds so edge corners are reachable
-    const padding = 20;
-    const minX = -padding;
-    const maxX = rect.width + padding;
-    const minY = -padding;
-    const maxY = rect.height + padding;
+    // STRICT BOUNDS: 0 to container width/height
+    const clampedX = Math.max(0, Math.min(rect.width, localX));
+    const clampedY = Math.max(0, Math.min(rect.height, localY));
 
-    const clampedX = Math.max(minX, Math.min(maxX, localX));
-    const clampedY = Math.max(minY, Math.min(maxY, localY));
-
-    // Normalize to 0-1 relative to the exact image container
+    // Normalize to 0-1
     const normX = clampedX / rect.width;
     const normY = clampedY / rect.height;
 
