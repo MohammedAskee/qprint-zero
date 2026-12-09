@@ -8,5 +8,8 @@
   },
   "devDependencies": {
     "ws": "^8.18.0"
+  },
+  "dependencies": {
+    "lucide-react": "^1.88.0"
   }
 }

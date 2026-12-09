@@ -39,12 +39,10 @@ const httpServer = http.createServer(async (req, res) => {
     try {
       const bb = Busboy({ headers: req.headers });
       let fileBuffer = null;
-      let mimeType = 'application/octet-stream';
-      let fileExt = 'jpg';
+      let originalFilename = 'file.pdf'; // fallback
 
       bb.on('file', (name, file, info) => {
-        mimeType = info.mimeType;
-        fileExt = info.filename.split('.').pop() || 'jpg';
+        originalFilename = info.filename || 'file.pdf';
         const chunks = [];
         file.on('data', (data) => chunks.push(data));
         file.on('end', () => {
@@ -60,7 +58,19 @@ const httpServer = http.createServer(async (req, res) => {
         }
 
         const jobId = crypto.randomUUID();
-        const fileName = `${jobId}.${fileExt}`;
+
+        // Ensure we have a valid extension, default to pdf
+        let ext = originalFilename.split('.').pop()?.toLowerCase() || 'pdf';
+        if (!['pdf', 'jpg', 'jpeg', 'png'].includes(ext)) {
+          ext = 'pdf'; // Fallback for safety
+        }
+
+        const fileName = `${jobId}.${ext}`;
+
+        // Bulletproof MIME type detection
+        let mimeType = 'application/pdf';
+        if (ext === 'jpg' || ext === 'jpeg') mimeType = 'image/jpeg';
+        else if (ext === 'png') mimeType = 'image/png';
 
         // 1. Upload to private Supabase Storage
         const { data, error } = await supabase.storage
@@ -73,14 +83,18 @@ const httpServer = http.createServer(async (req, res) => {
         if (error) {
           console.error('Supabase upload error:', error);
           res.writeHead(500, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Failed to upload file to storage' }));
+          // Expose the exact Supabase error for debugging
+          res.end(JSON.stringify({
+            error: 'Failed to upload file to storage',
+            details: error.message || error
+          }));
           return;
         }
 
         // 2. Generate a Signed URL (Valid for 15 minutes)
         const { data: urlData, error: urlError } = await supabase.storage
           .from('documents')
-          .createSignedUrl(fileName, 60 * 15); // 15 minutes
+          .createSignedUrl(fileName, 60 * 15);
 
         if (urlError) {
           console.error('Supabase signed URL error:', urlError);
@@ -102,47 +116,49 @@ const httpServer = http.createServer(async (req, res) => {
     } catch (err) {
       console.error(err);
       res.writeHead(500);
-      res.end(JSON.stringify({ error: 'Server error' }));
+      res.end(JSON.stringify({ error: 'Server error', details: err.message }));
     }
     return;
   }
 
-    // 1. Get Price (POST /api/jobs/price)
+  // 1. Get Price (POST /api/jobs/price)
   if (req.url === '/api/jobs/price' && req.method === 'POST') {
     let body = '';
     req.on('data', chunk => { body += chunk.toString(); });
     req.on('end', () => {
       try {
-        const { paperSize, colorMode, copies, duplex } = JSON.parse(body);
-        
-        // Hardcoded pricing matrix (simulating the Postgres table)
-        // Prices in INR
-        const rates = {
-          'A4': { 'BW': 2, 'COLOR': 10 },
-          'A3': { 'BW': 4, 'COLOR': 20 }
-        };
+        const { paperSize, colorMode, copies, duplex, pageCount, colorPageCount } = JSON.parse(body);
 
-        if (!rates[paperSize] || !rates[paperSize][colorMode]) {
+        const pages = Number.isInteger(pageCount) && pageCount > 0 ? pageCount : 1;
+        const colorPages = Number.isInteger(colorPageCount) && colorPageCount > 0 ? colorPageCount : 0;
+        const c = Number.isInteger(copies) && copies > 0 ? copies : 1;
+
+        if (colorPages > pages) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ error: 'Invalid paper size or color mode' }));
+          res.end(JSON.stringify({ error: 'colorPageCount cannot exceed pageCount' }));
           return;
         }
 
-        const baseRate = rates[paperSize][colorMode];
-        // Assuming 1 page for now (we will handle multi-page PDFs later)
-        const totalPages = 1; 
-        let price = baseRate * totalPages * copies;
+        let pricePerCopy = 0;
 
-        // 10% discount for double-sided
-        if (duplex) {
-          price = price * 0.9;
+        if (colorMode === 'BW' && colorPages === 0) {
+          // B&W only
+          if (duplex) {
+            const sheets = Math.ceil(pages / 2);
+            pricePerCopy = sheets * 15;
+          } else {
+            pricePerCopy = pages * 10;
+          }
+        } else {
+          // Color pages force single-sided
+          const bwPages = pages - colorPages;
+          pricePerCopy = (colorPages * 30) + (bwPages * 10);
         }
 
-        // Round to 2 decimal places
-        price = Math.round(price * 100) / 100;
+        const price = pricePerCopy * c;
 
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ price, currency: 'INR' }));
+        res.end(JSON.stringify({ price, currency: 'LKR' }));
       } catch (err) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Invalid JSON' }));
@@ -158,11 +174,11 @@ const httpServer = http.createServer(async (req, res) => {
     req.on('end', () => {
       try {
         const { jobId, paperSize, colorMode, copies, duplex, price } = JSON.parse(body);
-        
-        console.log(`[JOB CONFIRMED] Job ID: ${jobId}, Price: ₹${price}`);
-        
+
+        console.log(`[JOB CONFIRMED] Job ID: ${jobId}, Price: Rs. ${price}/-`);
+
         // TODO Week 3: Save to Postgres and push to WebSocket Agent queue
-        
+
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ status: 'confirmed', jobId }));
       } catch (err) {
