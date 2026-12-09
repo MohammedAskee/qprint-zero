@@ -107,6 +107,72 @@ const httpServer = http.createServer(async (req, res) => {
     return;
   }
 
+    // 1. Get Price (POST /api/jobs/price)
+  if (req.url === '/api/jobs/price' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const { paperSize, colorMode, copies, duplex } = JSON.parse(body);
+        
+        // Hardcoded pricing matrix (simulating the Postgres table)
+        // Prices in INR
+        const rates = {
+          'A4': { 'BW': 2, 'COLOR': 10 },
+          'A3': { 'BW': 4, 'COLOR': 20 }
+        };
+
+        if (!rates[paperSize] || !rates[paperSize][colorMode]) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Invalid paper size or color mode' }));
+          return;
+        }
+
+        const baseRate = rates[paperSize][colorMode];
+        // Assuming 1 page for now (we will handle multi-page PDFs later)
+        const totalPages = 1; 
+        let price = baseRate * totalPages * copies;
+
+        // 10% discount for double-sided
+        if (duplex) {
+          price = price * 0.9;
+        }
+
+        // Round to 2 decimal places
+        price = Math.round(price * 100) / 100;
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ price, currency: 'INR' }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+      }
+    });
+    return;
+  }
+
+  // 2. Confirm Job (POST /api/jobs/confirm)
+  if (req.url === '/api/jobs/confirm' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const { jobId, paperSize, colorMode, copies, duplex, price } = JSON.parse(body);
+        
+        console.log(`[JOB CONFIRMED] Job ID: ${jobId}, Price: ₹${price}`);
+        
+        // TODO Week 3: Save to Postgres and push to WebSocket Agent queue
+        
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ status: 'confirmed', jobId }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+      }
+    });
+    return;
+  }
+
   res.writeHead(404);
   res.end();
 });
